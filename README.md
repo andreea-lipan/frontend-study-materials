@@ -1,1 +1,1 @@
-# frontend-study-materials
+# Collection of study materials regarding Frontend development
