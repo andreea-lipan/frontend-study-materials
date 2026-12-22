@@ -45,6 +45,8 @@ export default function App() {
     console.log('Theme changed')
   }, [theme]);
 
+  console.log(<h1 className="title">Mow</h1>);
+
   return (
     <>
       <div style={{fontFamily: "Monaco, monospace"}}>Hello</div>

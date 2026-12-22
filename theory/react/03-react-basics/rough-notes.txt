@@ -1,0 +1,240 @@
+table of contents:
+Componnet
+Renderingn
+context
+purity
+keys
+boundaries
+events
+Refs
+Children
+Effects
+JSX
+HOOKS
+Suspense
+Fragments
+Props
+State
+Portals
+VDOM
+
+
+CONTENT:
+
+React = JS Library
+Components = UI building blocks (like legos)
+ = JS function that returns JSX markup
+JSX != html
+JSX = JS in desguise
+(JavaScript XML)
+Jsx is optional to not ahave to use .createElement
+in JSX html attibutes like class become className WHY
+
+html = startic
+react = can use dynamic JS values in JSX
+why cant do this in html?
+
+JSx can display dynamic data using curly braces {value}
+
+1. data from vaiables
+const cat = ‘meow’;
+…
+<div> Cat say {cat} </div>
+
+2. dynamic attibutes
+const src = “img.svg”;
+..
+<img src={src}/>
+
+3. dynamic styles
+const background = ‘pink’
+<div style = {{backroung}}/>
+^JS object within the curly braces
+
+
+Js function return one elem, so wrap compoennts in Fragment <> </>
+
+How to pass data? props. (properties on an object)
+
+make a new name in a compoennt and give it a value:
+<Bed size={’20 meters’}/>
+
+use that prop in component u passed it to
+function Bed(props) {
+			 ^— this is an object
+	return <h1>My bed is {props.size} long. I am a giant</h1>
+}
+
+Anything ca be passed as prop. Components in children prop.
+function Parent(props) {
+	return <div>{props.children}</div>
+}
+
+key prop is build it = so react can tell the different between components
+ex: when u render a list iwth map
+ke = unique nr or string
+
+Rendering! take code -> make pretty UI
+How know react when render = VDOM
+DOM = Document Object Model (tree)
+
+Redering process in react:
+State chaged? -> Update VDOM
+Get diffs
+Reconcilaition to update the actual DOM
+
+Event Handling = take user events and do smth
+ox: onClick, onChange, onSUbmit
+
+How manage data? State! insert eagle noises
+State = like a picture of the current data in the app
+JS variables not good -> dont make app rerender
+Use special functions aka useState()
+
+const [value, setValue] = useState(initValue);
+
+Controlled Component is what?
+“If we want to change the components behaviour
+we just need to change the state that contrlls it” What? huh?
+
+function ControlledInput ( {
+const [value, set Value] = useState('')
+return (
+‹input value={value}
+onChange={(e) = setValue(e.target.value)}
+/>
+)
+}
+
+steps:
+1. user types, setValue called
+2. state updated
+3. input reads from state
+
+useState is Hook
+Hook lets us “hook”into features like state
+
+5 types of hooks:
+- state hooks: useState/useReducer
+- contexthooks: useContext
+- refHooks: useRef
+- effect: useEffect
+- performance hooks: useMemo, useCallback
+
+React components should be Pure. Same input = Same output
+1. Only return their JSX
+2. dont chnage things that existed before rendering
+
+ex impure:
+
+let count = 0
+function Cup() {
+count = count + 1
+return < h2>Cup {count)</h2>
+}
+
+Strict mode helps us with this issue. how?
+It helps us detect problems in oru react app.
+
+<StrictMode>
+<App/>
+</StricMode>
+
+How to made requests outside of our app:
+Effects? are code that react outside of our react app
+done in event handlers. like making an http req
+Side effect can also be run in useEffect hook
+ex:
+useEffecet(() => {
+	fetchData().then(data => {
+		//use data here
+	})
+}, [])
+
+^This i dont understand why is it called side effects?
+
+Refs to work direfctly with the dom. why do i wanna do this?
+
+const ref = useRef()
+<input ref={ref}/>
+ref.current.focus()
+
+why is this easier than the react way?
+
+Context = way to paa data through components
+Id say its way to give components access to data
+withouth having to pass props at every level
+
+1/ create context i a prent component
+const MyCatsContext = createContext()
+
+2. wrap ur parent compojent in a special provider
+<MyCatsContext.Provider>
+	<App/>
+</MyCatsContext.Provider>
+
+3. put the data in the provider
+<MyCatsContext.Provider value = “meow”>
+
+4. access in child component with useContext hook
+function BritishShorthair() {
+	const speak = useContext(MyCatsContext)
+	return <h1>{speak}</h1>
+}
+
+Portals, what the heck are those
+- move react component sinto any html element u select?
+
+- for components that cant be displayed properly bc of their parent component styles, like what?
+ex: modals, dropdownMenus, and tooltips (add exmaple)
+
+ex simple:
+< div›
+<p>I'm in the parent div.< /p›
+{createPortal(
+<p›I'm in the document body</p>
+ document.body
+)}
+</ div›
+
+
+Suspence = to make pretty loading for slow components
+<Suspense fallback={‹Loading />}>
+<Component />
+</Suspense>
+Also used for lazy loading components
+
+const Component = lazy(
+> (= import('/Component")
+)
+‹ Suspense fallback={Loading/>>
+‹ Component />
+‹/ Suspense›
+
+todo try that code ^
+
+Error Boundary = components that let u catch app breaking errors
+and show a fallback comp to tell the suer what happened
+
+ex of breaking code:
+function App({ user }) {
+if (luser) {
+throw new Error ("No user data 6")
+return «h1x{user.name}</h1>
+}
+‹App /> // X Error! No User data passed
+
+ex of non breaking code:
+
+import {ErrorBoundary) from 'react-error-boundary'
+function Fallback({ error }) {
+return (
+‹ div role="alert",
+‹p›No user provided: </p>
+‹prex error.message}</pres
+</ div›
+}
+‹ ErrorBoundary FallbackComponent=(Fallback}>
+< Ann />
+‹/ErrorBoundary›
+
