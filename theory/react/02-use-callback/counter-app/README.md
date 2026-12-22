@@ -1,0 +1,1 @@
+# Small counter app to test useCallback React hook
