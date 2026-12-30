@@ -9,32 +9,32 @@
 - [6. React Testing Library](#6-react-testing-library)
 - [7. Jest & RTL](#7-jest--rtl)
 
-#### 1. Unit testing
+### 1. Unit testing
 
 Technique in software testing where individual functions or components of an 
 application are evaluated independently to confirm their expected behaviour.
 
 Importance:
 - catches errors early ⇒ ensures code reliability
-- reduces changes of regression ⇒ speeds up development
+- reduces chances of regression ⇒ speeds up development
 - improves code quality ⇒ ensures maintainability
 - simplifies debugging
 
-#### 2. The AAA pattern
+### 2. The AAA pattern
 
 - Arrange = Set up the test environment and define input values.
 - Act = Execute the function or component under test.
 - Assert = Compare the actual result with the expected outcome.
 
-#### 3. Best practices
+### 3. Best practices
 
-- one assertion per test
+- one behaviour per test
 - make sure tests don't rely on each other
 - automate them (like in a pipeline)
 - meaningful test names
 - write them during development (TDD style tho this might not work everywhere)
 
-#### 4. Mocks / Stubs ?
+### 4. Mocks / Stubs ?
 
 A stub replaces a dependency with canned data so your component can run. A mock is a fake you also assert
 against, to verify how your code interacted with it. A stub answers "what should the component receive?"
@@ -80,7 +80,8 @@ test('calls logout on click', async () => {
   const logout = jest.fn();
   renderWith({ user: { name: 'Ana' }, logout });
 
-  await userEvent.click(screen.getByRole('button'));
+  const user = userEvent.setup();
+  await user.click(screen.getByRole('button'));
 
   expect(logout).toHaveBeenCalledTimes(1);
 });
@@ -90,10 +91,13 @@ Here logout is a mock because the test fails if it isn't called correctly. user 
 
 ### 5. Jest
 
-JS testing framework by Meta. Has a test runner, assertion library, mocking capabilities and code coverage. 
+JS testing framework created by Facebook (moved to OpenJS foundation in 2022). Has a test runner,
+assertion library, mocking capabilities and code coverage. 
 
 > note: For projects using Create React App, Jest is already included by default. 
-> **q: What about vite**?
+> CRA was deprecated in 2025
+> 
+> **q: What about vite**? It doesn't include it by default. Usual choice for it would be Vitest.
 
 ### 6. React Testing Library
 
@@ -103,6 +107,7 @@ Lightweight testing library designed to test React components the way users inte
 test('shows greeting', () => {                              // Jest
   render(<Greeting name="Ana" />);                          // RTL
   expect(screen.getByText('Hello Ana')).toBeInTheDocument(); // Jest + RTL query
+  // toBeInTheDocument() is from @testing-library/jest-dom
 });
 ```
 
